@@ -1,0 +1,99 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff9e9;
+    color: #333;
+  }
+  
+  header {
+    text-align: center;
+    padding: 2rem;
+    background-color: #4d9682;
+    color: beige;
+  }
+  
+  .options-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+  }
+  
+  .options {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    transition: transform 0.2s ease;
+    text-align: center;
+    overflow: hidden;
+  }
+  
+  .options img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .options h3 {
+    margin: 1rem 0 0.5rem;
+    color: #333;
+  }
+  
+  .options p {
+    padding: 0 1rem;
+    color: #666;
+    font-size: 0.95rem;
+  }
+  
+  .options a {
+    display: inline-block;
+    margin: 1rem 0 1.5rem;
+    color: #0071c1;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s ease;
+  }
+  
+  .options:hover {
+    transform: translateY(-5px);
+  }
+  
+  .options a:hover {
+    border-bottom: 2px solid #0071c1;
+  }
+
+  .navbar {
+    background-color: #3c7d6b;
+    color: beige;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .navbar .logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  
+  .navbar .navbar-right {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  
+  .navbar .navbar-right a {
+    color: beige;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+  }
+  
+  .navbar .navbar-right a:hover {
+    opacity: 0.8;
+  }
+  
+  

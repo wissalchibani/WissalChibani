@@ -1,0 +1,184 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff9e9;
+    color: #333;
+  }
+  
+  .navbar {
+    background-color: #3c7d6b;
+    color: beige;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .navbar .logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  
+  .navbar .navbar-right {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  
+  .navbar .navbar-right a {
+    color: beige;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+  }
+  
+  .navbar .navbar-right a:hover {
+    opacity: 0.8;
+  }
+  
+  header {
+    text-align: center;
+    padding: 2rem;
+    background-color: #4d9682;
+    color: beige;
+  }
+  
+  .options-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+  }
+  
+  .options {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    transition: transform 0.2s ease;
+    text-align: center;
+    overflow: hidden;
+  }
+  
+  .options img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .options h3 {
+    margin: 1rem 0 0.5rem;
+    color: #333;
+  }
+  
+  .options p {
+    padding: 0 1rem;
+    color: #666;
+    font-size: 0.95rem;
+  }
+  
+  .options a {
+    display: inline-block;
+    margin: 1rem 0 1.5rem;
+    color: #0071c1;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s ease;
+  }
+  
+  .options:hover {
+    transform: translateY(-5px);
+  }
+  
+  .options a:hover {
+    border-bottom: 2px solid #0071c1;
+  }
+
+
+.balance-section {
+  text-align: center;
+  background-color: #f9f5ec;
+  padding: 2rem;
+  margin: 2rem;
+  border-radius: 16px;
+}
+
+.balance-section h2 {
+  font-size: 1.8rem;
+  color: #4d9682;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.balance-types {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.balance-type {
+  width: 250px;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.balance-type h3 {
+  font-size: 1.2rem;
+  color: #3c7d6b;
+  margin-bottom: 0.5rem;
+}
+
+.balance-amount {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2e5e50;
+}
+
+.balance-card.checkings {
+  border-top: 6px solid #aad3c8;
+}
+
+.balance-card.savings {
+  border-top: 6px solid #aad3c8;
+}
+
+.badge-section {
+  text-align: center;
+  background-color: #fdf7f1;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 16px;
+  width: 80%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.badge-section h2 {
+  font-size: 1.6rem;
+  color: #4d9682;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.badge-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.badge-display img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.badge-name {
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: bold;
+}

@@ -1,0 +1,144 @@
+CREATE DATABASE BANK;
+USE BANK;
+
+CREATE TABLE PERSON (
+    ID INT NOT NULL,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    Address VARCHAR(255) NOT NULL,
+    PhoneNumber VARCHAR(20) NOT NULL,
+    PRIMARY KEY (ID),
+    UNIQUE (Email)
+);
+
+CREATE TABLE CUSTOMER (
+    Customer_ID INT NOT NULL,
+    Customer_Username VARCHAR(50) NOT NULL,
+    Customer_Password VARCHAR(255) NOT NULL,
+    PRIMARY KEY (Customer_ID),
+    UNIQUE (Customer_Username),
+    FOREIGN KEY (Customer_ID) REFERENCES PERSON(ID) ON DELETE CASCADE
+);
+
+CREATE TABLE EMPLOYEE (
+    Employee_ID INT NOT NULL,
+    Employee_Username VARCHAR(50) NOT NULL,
+    Employee_Password VARCHAR(255) NOT NULL,
+    Salary DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (Employee_ID),
+    UNIQUE (Employee_Username),
+    FOREIGN KEY (Employee_ID) REFERENCES PERSON(ID) ON DELETE CASCADE
+);
+
+CREATE TABLE ACCOUNT (
+    Account_ID INT NOT NULL,
+    Customer_ID INT NOT NULL,
+    Balance DECIMAL(15,2) NOT NULL,
+    PRIMARY KEY (Account_ID, Customer_ID),
+    FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER(Customer_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE CHECKINGS (
+    Account_ID INT NOT NULL,
+    Customer_ID INT NOT NULL,
+    Overdraft_Limit DECIMAL(10,2) NOT NULL,
+    Balance DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (Account_ID, Customer_ID),
+    FOREIGN KEY (Account_ID, Customer_ID) REFERENCES ACCOUNT(Account_ID, Customer_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE SAVINGS (
+    Account_ID INT NOT NULL,
+    Customer_ID INT NOT NULL,
+    Minimum_Balance DECIMAL(10,2) NOT NULL,
+    Balance DECIMAL(10,2) NOT NULL,
+    Withdrawal_Limit DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (Account_ID, Customer_ID),
+    FOREIGN KEY (Account_ID, Customer_ID) REFERENCES ACCOUNT(Account_ID, Customer_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE TRANSACTION (
+    Customer_ID INT NOT NULL,
+    Amount DECIMAL(15,2) NOT NULL,
+    Type ENUM('Withdrawal', 'Deposit') NOT NULL,
+    Date DATE NOT NULL,
+    PRIMARY KEY (Customer_ID, Date),
+    FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER(Customer_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE LOANS (
+    Loan_ID INT NOT NULL AUTO_INCREMENT,
+    Customer_ID INT NOT NULL,
+    Employee_ID INT,
+    Amount DECIMAL(15,2) NOT NULL,
+    Duration INT,
+    Status VARCHAR(20) DEFAULT 'Pending',
+    PRIMARY KEY (Loan_ID, Customer_ID),
+    FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER(Customer_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Employee_ID) REFERENCES EMPLOYEE(Employee_ID) ON DELETE SET NULL
+);
+
+CREATE TABLE MONTHLY_REPORT (
+    Report_ID INT NOT NULL,
+    Account_ID INT NOT NULL,
+    Customer_ID INT NOT NULL,
+    Day INT NOT NULL,
+    Year INT NOT NULL,
+    Month INT NOT NULL,
+    Monthly_Total DECIMAL(15,2) NOT NULL,
+    PRIMARY KEY (Report_ID, Customer_ID, Account_ID),
+    FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER(Customer_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Account_ID, Customer_ID) REFERENCES ACCOUNT(Account_ID, Customer_ID) ON DELETE CASCADE
+);
+
+
+CREATE TABLE SPENDINGS_RECORDS (
+    Customer_ID INT NOT NULL,
+    Categories VARCHAR(50) NOT NULL,
+    Spending_Limit DECIMAL(10,2) NOT NULL,
+    Day INT NOT NULL,
+    Year INT NOT NULL,
+    Month INT NOT NULL,
+    PRIMARY KEY (Customer_ID, Categories, Month, Year),
+    FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER(Customer_ID) ON DELETE CASCADE
+);
+
+
+CREATE TABLE BADGES (
+    Badge_Name VARCHAR(50) PRIMARY KEY,
+    Customer_ID INT NOT NULL,
+    Criteria VARCHAR(100) NOT NULL,
+    Date_Awarded DATE NOT NULL,
+    Tier ENUM('Bronze', 'Silver', 'Gold', 'Diamond'),
+    FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER(Customer_ID) ON DELETE CASCADE
+);
+
+
+CREATE TABLE CHECKS (
+    Employee_ID INT NOT NULL,
+    Report_ID INT NOT NULL,
+    PRIMARY KEY (Employee_ID, Report_ID),
+    FOREIGN KEY (Employee_ID) REFERENCES EMPLOYEE(Employee_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Report_ID) REFERENCES MONTHLY_REPORT(Report_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE ACCESS (
+    Employee_ID INT NOT NULL,
+    Account_ID INT NOT NULL,
+    Customer_ID INT NOT NULL,
+    PRIMARY KEY (Employee_ID, Account_ID, Customer_ID),
+    FOREIGN KEY (Employee_ID) REFERENCES EMPLOYEE(Employee_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Account_ID, Customer_ID) REFERENCES ACCOUNT(Account_ID, Customer_ID) ON DELETE CASCADE
+);
+
+CREATE TABLE REFLECTED_IN (
+    Loan_ID INT NOT NULL,
+    Customer_ID INT NOT NULL,
+    Employee_ID INT,
+    Account_ID INT NOT NULL,
+    PRIMARY KEY (Loan_ID, Customer_ID, Account_ID),
+    FOREIGN KEY (Loan_ID, Customer_ID) REFERENCES LOANS(Loan_ID, Customer_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Account_ID, Customer_ID) REFERENCES ACCOUNT(Account_ID, Customer_ID) ON DELETE CASCADE,
+    FOREIGN KEY (Employee_ID) REFERENCES EMPLOYEE(Employee_ID) ON DELETE SET NULL
+);

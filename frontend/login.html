@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Bank - Login</title>
+    <link rel="stylesheet" href="styles/login.css" />
+  </head>
+  <body>
+    <!-- back button connecting back to welcome page-->
+    <a href="index.html" class="back-arrow">← Back</a>
+    <div class="container">
+      <!--Layout for login page-->
+      <h1>Welcome to Online Banking</h1>
+      <form action="../backend/login.php" method="POST">
+        <input type="text" 
+        name="id" 
+        placeholder="Card ID" 
+        required 
+        />
+        <input type="text" 
+        name="username" 
+        placeholder="Username" 
+        required 
+        />
+        <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        required
+      />
+        <button type="submit">Login</button>
+      </form>
+      <p style="color: black">
+        <!--Create account option to direct to create account-->
+        <a href="createAccount.html" class="createAccount">Create Account</a>
+      </p>
+    </div>
+  </body>
+</html>
